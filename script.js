@@ -177,6 +177,20 @@ menu.addEventListener('click', (e) => {
   }
 });
 
+/* ---------- Parallax leve na foto do topo ---------- */
+const fotoHero = document.querySelector('.hero-foto');
+const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+let agendado = false;
+function parallax() {
+  agendado = false;
+  if (semMovimento.matches) return;
+  const y = Math.min(window.scrollY, 900);
+  fotoHero.style.setProperty('--parallax', `${(y * 0.12).toFixed(1)}px`);
+}
+window.addEventListener('scroll', () => {
+  if (!agendado) { agendado = true; requestAnimationFrame(parallax); }
+}, { passive: true });
+
 /* ---------- Revelar ao rolar ---------- */
 const obsReveal = new IntersectionObserver((entradas) => {
   entradas.forEach((en) => {
